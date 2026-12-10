@@ -11,7 +11,6 @@ jobs:
           java-version: '17'
       - name: Setup Gradle & Build APK
         run: |
-          gradle wrapper --gradle-version 8.5
           cat << 'EOF' > settings.gradle
           pluginManagement {
               repositories {
@@ -34,6 +33,7 @@ jobs:
               id 'com.android.application' version '8.2.2' apply false
           }
           EOF
+          gradle wrapper --gradle-version 8.5
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
