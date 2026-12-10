@@ -11,11 +11,29 @@ jobs:
           java-version: '17'
       - name: Setup Gradle & Build APK
         run: |
-          echo "rootProject.name = 'HOHO-Gaming'" > settings.gradle
-          echo "include ':app'" >> settings.gradle
-          echo "buildscript { repositories { google(); mavenCentral() } dependencies { classpath 'com.android.tools.build:gradle:8.2.2' } }" > build.gradle
-          echo "allprojects { repositories { google(); mavenCentral() } }" >> build.gradle
           gradle wrapper --gradle-version 8.5
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = 'HOHO-Gaming'
+          include ':app'
+          EOF
+          cat << 'EOF' > build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2' apply false
+          }
+          EOF
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
